@@ -351,13 +351,33 @@ export class GroceryBudgetStore {
   }
 
   applyBalanceQuickFix(slotId: string): void {
-    // Re-enable a skipped/excluded slot so the Slot-Balance Meter can recover.
     this.slots.update((slots) =>
-      slots.map((s) => (s.slotId === slotId ? { ...s, included: true } : s)),
+      slots.map((s) => {
+        if (s.slotId !== slotId) return s;
+        const selected = s.options.find((o) => o.id === s.selectedOptionId);
+        const recommended = s.options.find((o) => o.isUsual);
+        const target = selected ?? recommended ?? s.options[0];
+        if (!target) return { ...s, included: true };
+        return {
+          ...s,
+          included: true,
+          selectedOptionId: target.id,
+          options: s.options.map((o) =>
+            o.id === target.id
+              ? { ...o, isUsual: true }
+              : o.isCustom === true
+                ? o
+                : { ...o, isUsual: false },
+          ),
+        };
+      }),
     );
     this.runState.update((r) => ({
       ...r,
       skippedSlotIds: r.skippedSlotIds.filter((id) => id !== slotId),
+      checkedOffIds: r.checkedOffIds.includes(slotId)
+        ? r.checkedOffIds
+        : [...r.checkedOffIds, slotId],
     }));
     this.persist();
   }

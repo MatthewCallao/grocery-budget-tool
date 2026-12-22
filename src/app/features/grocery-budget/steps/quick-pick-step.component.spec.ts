@@ -95,4 +95,24 @@ describe('QuickPickStepComponent', () => {
     expect(resetUsual.priceLocked).toBe(true);
     expect(resetUsual.unitPrice).toBe(777);
   });
+
+  it('quick pin pins the selected option and removes the slot from gap checks', () => {
+    const { component, store } = createHarness();
+    const rice = store.slots().find((slot) => slot.slotId === 'primary_grain')!;
+    const alternative = rice.options.find((option) => option.id !== rice.selectedOptionId)!;
+
+    store.selectSlotOption(rice.slotId, alternative.id);
+    store.overrideOptionPrice(rice.slotId, alternative.id, 777);
+    expect(store.gapCheckSlots().some((gap) => gap.slotId === rice.slotId)).toBe(true);
+
+    component.quickPin(rice.slotId);
+
+    const updatedRice = store.slots().find((slot) => slot.slotId === rice.slotId)!;
+    const pinned = updatedRice.options.find((option) => option.id === alternative.id)!;
+    expect(updatedRice.selectedOptionId).toBe(alternative.id);
+    expect(pinned.isUsual).toBe(true);
+    expect(pinned.priceLocked).toBe(true);
+    expect(pinned.unitPrice).toBe(777);
+    expect(store.gapCheckSlots().some((gap) => gap.slotId === rice.slotId)).toBe(false);
+  });
 });

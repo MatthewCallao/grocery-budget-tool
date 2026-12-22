@@ -13,56 +13,170 @@
 
   <app-slot-balance-meter />
 
-  <section class="summary-strip" aria-label="Budget summary">
-    <div><span>Active total</span><strong>{{ store.activeTotal() | currency:'PHP':'symbol-narrow':'1.0-2' }}</strong></div>
-    <div><span>Effective cap</span><strong>{{ store.effectiveCap() | currency:'PHP':'symbol-narrow':'1.0-2' }}</strong></div>
-    <div><span>Unspent buffer</span><strong>{{ store.remainingBuffer() | currency:'PHP':'symbol-narrow':'1.0-2' }}</strong></div>
+  <section class="analytics-grid">
+    <div class="overview-card">
+      <div class="donut-chart" [style.background]="donutGradient()" role="img" [attr.aria-label]="periodLabel() + ' category overview'">
+        <div class="donut-center">
+          <span>{{ periodLabel() }}</span>
+          <strong>{{ store.activeTotal() | currency:'PHP':'symbol-narrow':'1.0-2' }}</strong>
+        </div>
+      </div>
+      <div class="category-legend" aria-label="Basket category legend">
+        @for (category of categoryTotals(); track category.category) {
+          <div class="legend-item">
+            <span class="legend-dot" [style.background]="category.color"></span>
+            <span class="legend-label">{{ category.label }}</span>
+            <strong>{{ category.percentage | number:'1.0-0' }}%</strong>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="budget-card">
+      <label class="budget-input" for="monthly-budget-cap">
+        Target 30-day grocery budget (₱)
+        <input
+          id="monthly-budget-cap"
+          name="monthly-budget-cap"
+          type="number"
+          min="0"
+          step="1"
+          [value]="store.budgetConfig().monthlyBudgetCap"
+          (change)="setBudgetCap($event)"
+        />
+      </label>
+
+      <section class="summary-strip" aria-label="Budget summary">
+        <div>
+          <span>Estimated basket total</span>
+          <strong>{{ store.activeTotal() | currency:'PHP':'symbol-narrow':'1.0-2' }}</strong>
+        </div>
+        <div>
+          <span>Remaining budget buffer</span>
+          <strong [class.negative]="store.remainingBuffer() < 0">{{ store.remainingBuffer() | currency:'PHP':'symbol-narrow':'1.0-2' }}</strong>
+        </div>
+        <div>
+          <span>Unspent buffer %</span>
+          <strong>{{ unspentBufferPercent() | number:'1.0-1' }}%</strong>
+        </div>
+      </section>
+    </div>
   </section>
 
-  @for (group of groupedRows(); track group.category) {
-    <section class="basket-category">
-      <h2>{{ group.label }}</h2>
-      @for (row of group.rows; track row.slotId) {
-        <article class="basket-row" [class.skipped]="isSkipped(row.slotId)">
-          <div class="row-copy">
-            <h3>{{ row.label }}</h3>
-            <span class="cadence">{{ row.cadenceLabel }}</span>
-            @if (store.budgetConfig().periodMode === 'cutoff2' && row.coveredInCutoff1) {
-              <span class="covered-c1">Formula covered in C1</span>
+  <section class="breakdown" aria-labelledby="breakdown-title">
+    <h2 id="breakdown-title">Category Breakdown</h2>
+    <div class="stacked-bar" role="img" aria-label="Category share proportions">
+      @for (category of categoryTotals(); track category.category) {
+        <span [style.width.%]="category.percentage" [style.background]="category.color"></span>
+      }
+    </div>
+
+    @for (group of groupedRows(); track group.category) {
+      @let total = categoryTotal(group.category);
+      <section class="basket-category" [class.expanded]="isExpanded(group.category)">
+        <button
+          type="button"
+          class="category-toggle"
+          [attr.aria-expanded]="isExpanded(group.category)"
+          (click)="toggleCategory(group.category)"
+        >
+          <span class="category-dot" [style.background]="total.color"></span>
+          <span class="category-name">{{ group.label }}</span>
+          <strong class="category-share">{{ total.percentage | number:'1.0-0' }}%</strong>
+          <strong class="category-subtotal">{{ total.subtotal | currency:'PHP':'symbol-narrow':'1.0-2' }}</strong>
+          <span class="chevron" aria-hidden="true">{{ isExpanded(group.category) ? '⌃' : '⌄' }}</span>
+        </button>
+
+        @if (isExpanded(group.category)) {
+          <div class="category-rows">
+            @for (row of group.rows; track row.slotId) {
+              <article class="basket-row" [class.skipped]="isSkipped(row.slotId)">
+                <div class="row-copy">
+                  <h3>{{ row.label }}</h3>
+                  <span class="cadence">{{ row.cadenceLabel }}</span>
+                  @if (store.budgetConfig().periodMode === 'cutoff2' && row.coveredInCutoff1) {
+                    <span class="covered-c1">Formula covered in C1</span>
+                  }
+                </div>
+
+                <label class="swapper" [for]="'swap-' + row.slotId">
+                  Swap
+                  <select [id]="'swap-' + row.slotId" [name]="'swap-' + row.slotId" [value]="row.activeOption.id" (change)="swapOption(row.slotId, $event)">
+                    <optgroup label="Your Usuals">
+                      @for (option of row.usualOptions; track option.id) {
+                        <option [value]="option.id">{{ option.name }} · {{ option.unitPrice | currency:'PHP':'symbol-narrow':'1.0-2' }}</option>
+                      }
+                    </optgroup>
+                    <optgroup label="Balanced Alternatives">
+                      @for (option of row.alternativeOptions; track option.id) {
+                        <option [value]="option.id">{{ option.name }} · {{ option.unitPrice | currency:'PHP':'symbol-narrow':'1.0-2' }}</option>
+                      }
+                    </optgroup>
+                  </select>
+                </label>
+
+                <div class="price">
+                  <label [for]="'price-' + row.slotId">Override (₱)</label>
+                  <input [id]="'price-' + row.slotId" [name]="'price-' + row.slotId" type="number" min="0" step="0.01" [value]="row.activeOption.unitPrice" (change)="overridePrice(row.slotId, row.activeOption.id, $event)" />
+                  <label class="scan-tag-button" [for]="'scan-' + row.slotId">
+                    <span>{{ scanBusy() && scanTargetSlotId() === row.slotId ? 'Scanning...' : 'Scan tag' }}</span>
+                    <input
+                      [id]="'scan-' + row.slotId"
+                      [name]="'scan-' + row.slotId"
+                      type="file"
+                      accept="image/*"
+                      capture="environment"
+                      [disabled]="scanBusy()"
+                      (change)="scanTag(row.slotId, row.activeOption.id, $event)"
+                    />
+                  </label>
+                </div>
+
+                <div class="row-actions">
+                  <button type="button" [attr.aria-pressed]="isSkipped(row.slotId)" (click)="store.toggleTemporarySkip(row.slotId)">
+                    {{ isSkipped(row.slotId) ? 'Already have' : 'Already have?' }}
+                  </button>
+                  <button type="button" class="check" [attr.aria-pressed]="isChecked(row.slotId)" (click)="store.toggleCheckedOff(row.slotId)">
+                    {{ isChecked(row.slotId) ? '✓ Checked' : 'Check off' }}
+                  </button>
+                </div>
+
+                @if (scanTargetSlotId() === row.slotId) {
+                  @if (scanStatus()) {
+                    <p class="scan-status" role="status">{{ scanStatus() }}</p>
+                  }
+                  @if (scanPrice() !== null && scanStatus() === '') {
+                    <div class="scan-confirmation" role="group" aria-label="Confirm scanned price">
+                      <strong>Detected ₱{{ scanPrice() | number:'1.2-2' }}</strong>
+                      @if (scanRawText()) {
+                        <small>OCR: {{ scanRawText() }}</small>
+                      }
+                      <label [for]="'confirm-' + row.slotId">
+                        Confirmed price (₱)
+                        <input
+                          [id]="'confirm-' + row.slotId"
+                          [name]="'confirm-' + row.slotId"
+                          type="number"
+                          min="0"
+                          step="0.01"
+                          [value]="scanPrice() ?? ''"
+                          (input)="setScanPrice($event)"
+                        />
+                      </label>
+                      <div class="scan-confirmation-actions">
+                        <button type="button" class="apply-lock" (click)="applyScannedPrice()">Apply &amp; Lock</button>
+                        <button type="button" (click)="cancelScannedPrice()">Cancel</button>
+                      </div>
+                    </div>
+                  }
+                }
+              </article>
             }
           </div>
+        }
+      </section>
+    }
 
-          <label class="swapper">
-            Swap
-            <select [value]="row.activeOption.id" (change)="swapOption(row.slotId, $event)">
-              <optgroup label="Your Usuals">
-                @for (option of row.usualOptions; track option.id) {
-                  <option [value]="option.id">{{ option.name }} · {{ option.unitPrice | currency:'PHP':'symbol-narrow':'1.0-2' }}</option>
-                }
-              </optgroup>
-              <optgroup label="Balanced Alternatives">
-                @for (option of row.alternativeOptions; track option.id) {
-                  <option [value]="option.id">{{ option.name }} · {{ option.unitPrice | currency:'PHP':'symbol-narrow':'1.0-2' }}</option>
-                }
-              </optgroup>
-            </select>
-          </label>
-
-          <label class="price">
-            Override (PHP)
-            <input type="number" min="0" step="0.01" [value]="row.activeOption.unitPrice" (change)="overridePrice(row.slotId, row.activeOption.id, $event)" />
-          </label>
-
-          <div class="row-actions">
-            <button type="button" [attr.aria-pressed]="isSkipped(row.slotId)" (click)="store.toggleTemporarySkip(row.slotId)">
-              {{ isSkipped(row.slotId) ? 'Already have' : 'Already have?' }}
-            </button>
-            <button type="button" class="check" [attr.aria-pressed]="isChecked(row.slotId)" (click)="store.toggleCheckedOff(row.slotId)">
-              {{ isChecked(row.slotId) ? '✓ Checked' : 'Check off' }}
-            </button>
-          </div>
-        </article>
-      }
-    </section>
-  }
+    <p class="breakdown-note">Setting a price to ₱0 or skipping an item marks it as “already have”; the resulting surplus appears as unspent buffer.</p>
+  </section>
 </section>

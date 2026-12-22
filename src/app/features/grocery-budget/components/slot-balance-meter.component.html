@@ -1,8 +1,16 @@
 <section class="balance-meter" aria-label="Five-pillar slot balance">
   <div class="balance-heading">
-    <div>
-      <strong>{{ store.balance().score }}/100</strong>
-      <span>{{ store.balance().label }}</span>
+    <div class="meter-overview">
+      <div class="meter-donut" [style.background]="pillarGradient()" role="img" [attr.aria-label]="store.balance().score + ' out of 100 slot balance'">
+        <div class="meter-donut-center">
+          <strong>{{ store.balance().score }}/100</strong>
+          <span>{{ store.balance().label }}</span>
+        </div>
+      </div>
+      <div class="meter-summary">
+        <strong>Slot-Balance Meter</strong>
+        <span>5-pillar nutrition balance</span>
+      </div>
     </div>
     <div class="badges">
       <span class="badge">Custom: {{ store.balance().customCount }}</span>
