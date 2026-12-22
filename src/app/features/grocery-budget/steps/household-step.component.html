@@ -1,0 +1,129 @@
+<section class="household-step" aria-labelledby="household-title">
+  <header class="step-header">
+    <p class="eyebrow">Step 1</p>
+    <h1 id="household-title">Household composition</h1>
+    <p>Set who you shop for and your 30-day budget.</p>
+  </header>
+
+  <section class="panel" aria-labelledby="preset-title">
+    <h2 id="preset-title">Quick preset</h2>
+    <div class="preset-row">
+      @for (preset of presets; track preset.id) {
+        <button
+          type="button"
+          class="preset-button"
+          (click)="applyPreset(preset.id)"
+        >
+          <strong>{{ preset.label }}</strong>
+          <span>{{ preset.detail }}</span>
+        </button>
+      }
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="age-title">
+    <h2 id="age-title">Household members</h2>
+    <div class="brackets">
+      @for (bracket of ageBrackets; track bracket.key) {
+        <div class="age-row">
+          <div class="age-copy">
+            <strong>{{ bracket.label }}</strong>
+            <span>{{ bracket.range }}</span>
+          </div>
+          <div class="stepper" role="group" [attr.aria-label]="bracket.label + ' count'">
+            <button
+              type="button"
+              [attr.aria-label]="'Decrease ' + bracket.label"
+              [disabled]="store.household()[bracket.key] === 0"
+              (click)="changeCount(bracket.key, -1)"
+            >−</button>
+            <output [attr.aria-label]="bracket.label + ' count'">
+              {{ store.household()[bracket.key] }}
+            </output>
+            <button
+              type="button"
+              [attr.aria-label]="'Increase ' + bracket.label"
+              (click)="changeCount(bracket.key, 1)"
+            >+</button>
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="panel budget-grid" aria-labelledby="budget-title">
+    <div class="budget-field">
+      <h2 id="budget-title">Monthly Budget Cap</h2>
+      <label for="budget-cap">Target 30-Day Budget Cap (₱)</label>
+      <input
+        id="budget-cap"
+        type="number"
+        inputmode="numeric"
+        min="0"
+        step="100"
+        [value]="store.budgetConfig().monthlyBudgetCap"
+        (input)="setMonthlyBudgetCap($event)"
+      />
+      <p class="cutoff-share">
+        Estimated 15-day cutoff share:
+        <strong>₱{{ store.effectiveCap() / 2 | number: '1.0-2' }}</strong>
+      </p>
+    </div>
+
+    <fieldset class="tier-field">
+      <legend>Store tier</legend>
+      <div class="tier-toggle">
+        <button
+          type="button"
+          [class.active]="store.budgetConfig().storeTier === 'palengke'"
+          [attr.aria-pressed]="store.budgetConfig().storeTier === 'palengke'"
+          (click)="setStoreTier('palengke')"
+        >Palengke</button>
+        <button
+          type="button"
+          [class.active]="store.budgetConfig().storeTier === 'supermarket'"
+          [attr.aria-pressed]="store.budgetConfig().storeTier === 'supermarket'"
+          (click)="setStoreTier('supermarket')"
+        >Supermarket</button>
+      </div>
+    </fieldset>
+  </section>
+
+  @if (!store.validation().valid) {
+    <div class="validation-alert" role="alert" aria-live="assertive">
+      {{ store.validation().error }}
+    </div>
+  }
+
+  <section class="meter-summary" aria-label="Household multiplier summary">
+    <div class="meter-heading">
+      <h2>Multiplier summary</h2>
+      <span
+        class="infant-pill"
+        [class.included]="infantSlotsIncluded()"
+        [attr.aria-label]="infantSlotsIncluded()
+          ? 'Infant Nutrition slots included in Step 2'
+          : 'Infant Nutrition slots hidden in Step 2'"
+      >
+        {{ infantSlotsIncluded() ? 'Infant slots included' : 'Infant slots hidden' }}
+      </span>
+    </div>
+    <div class="multiplier-list">
+      @for (item of multiplierItems(); track item.label) {
+        <div class="multiplier-item">
+          <span>{{ item.label }}</span>
+          <strong>{{ item.value | number: '1.0-2' }}×</strong>
+        </div>
+      }
+    </div>
+  </section>
+
+  <button
+    type="button"
+    class="continue-button"
+    [disabled]="!store.validation().valid"
+    (click)="continueToQuickPick()"
+  >
+    Continue to Quick-Pick Usuals
+  </button>
+</section>

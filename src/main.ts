@@ -1,21 +1,33 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
+import { provideRouter, Router, RouterOutlet } from '@angular/router';
+import { routes } from './app/app.routes';
+import { GroceryBudgetStore } from './app/core/state/grocery-budget.store';
 
 @Component({
   selector: 'app-root',
-  template: `
-    <h1>Hello from {{ name }}!</h1>
-    <a target="_blank" href="https://angular.dev/overview">
-      Learn more about Angular
-    </a>
-    <button (click)="counter.set(counter() - 1)">--</button>
-    <span> Counter: {{ counter() }} </span>
-    <button (click)="counter.set(counter() + 1)">++</button>
-  `,
+  standalone: true,
+  imports: [RouterOutlet],
+  template: `<router-outlet />`,
 })
 export class App {
-  name = 'Angular';
-  counter = signal(0);
+  private readonly router = inject(Router);
+  private readonly store = inject(GroceryBudgetStore);
+
+  continueToQuickPick(): void {
+    if (this.store.validation().valid) {
+      void this.router.navigateByUrl('/quick-pick');
+    }
+  }
+
+  backToHousehold(): void {
+    void this.router.navigateByUrl('/household');
+  }
 }
 
-bootstrapApplication(App);
+bootstrapApplication(App, {
+  providers: [
+    provideRouter(routes),
+    GroceryBudgetStore,
+  ],
+});

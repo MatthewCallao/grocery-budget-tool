@@ -1,0 +1,134 @@
+<section class="quick-pick-step" aria-labelledby="quick-pick-title">
+  <header class="step-header">
+    <p class="eyebrow">Step 2</p>
+    <h1 id="quick-pick-title">Quick-Pick Usuals</h1>
+    <p>Pin the items your household usually buys.</p>
+  </header>
+
+  @if (store.gapCheckSlots().length > 0) {
+    <section class="gap-panel" aria-labelledby="gap-title">
+      <div class="gap-heading">
+        <h2 id="gap-title">Items to check</h2>
+        <span>{{ store.gapCheckSlots().length }} nudges</span>
+      </div>
+      <div class="gap-list">
+        @for (gap of store.gapCheckSlots(); track gap.slotId) {
+          <div class="gap-row">
+            <div>
+              <strong>{{ gap.label }}</strong>
+              <span>
+                @if (gap.reason === 'skipped') {
+                  Temporarily skipped
+                } @else if (gap.reason === 'unchecked') {
+                  Not checked off
+                } @else {
+                  Excluded from your list
+                }
+              </span>
+            </div>
+            <button type="button" (click)="quickPin(gap.slotId)">Quick pin</button>
+          </div>
+        }
+      </div>
+    </section>
+  }
+
+  @for (group of slotGroups(); track group.category) {
+    <section class="category-panel" [attr.aria-labelledby]="'category-' + group.category">
+      <h2 [id]="'category-' + group.category">{{ group.label }}</h2>
+
+      @for (slot of group.slots; track slot.slotId) {
+        <article class="slot-card">
+          <div class="slot-heading">
+            <h3>{{ slot.label }}</h3>
+            <span>{{ slot.monthlyQty }} monthly qty</span>
+          </div>
+
+          <div class="usual-chips" role="group" [attr.aria-label]="'Usual options for ' + slot.label">
+            @for (option of slot.options; track option.id) {
+              <button
+                type="button"
+                class="usual-chip"
+                [class.selected]="slot.selectedOptionId === option.id"
+                [attr.aria-pressed]="slot.selectedOptionId === option.id"
+                (click)="toggleUsual(slot.slotId, option.id)"
+              >
+                <span class="option-name">{{ option.name }}</span>
+                <strong>{{ option.unitPrice | currency: 'PHP':'symbol-narrow':'1.0-2' }}/{{ option.unitLabel }}</strong>
+                @if (option.isCustom) {
+                  <span class="badge custom">Custom</span>
+                }
+                @if (option.priceLocked) {
+                  <span class="badge locked">Locked</span>
+                }
+              </button>
+            }
+          </div>
+        </article>
+      }
+    </section>
+  }
+
+  <section class="custom-panel" aria-labelledby="custom-title">
+    <h2 id="custom-title">+ Add my own item</h2>
+    <div class="custom-form">
+      <label>
+        Category
+        <select [value]="customCategory()" (change)="setCustomCategory($event)">
+          @for (category of categoryOptions; track category.value) {
+            <option [value]="category.value">{{ category.label }}</option>
+          }
+        </select>
+      </label>
+
+      <label>
+        Item name
+        <input
+          type="text"
+          [value]="customName()"
+          placeholder="e.g. Malunggay"
+          (input)="setCustomName($event)"
+        />
+      </label>
+
+      <label>
+        Price (PHP)
+        <input
+          type="number"
+          inputmode="decimal"
+          min="0"
+          step="0.01"
+          [value]="customPrice() ?? ''"
+          (input)="setCustomPrice($event)"
+        />
+      </label>
+
+      <label>
+        Unit
+        <input
+          type="text"
+          [value]="customUnitLabel()"
+          placeholder="kg"
+          (input)="setCustomUnitLabel($event)"
+        />
+      </label>
+    </div>
+
+    @if (customFormError()) {
+      <p class="form-error" role="alert">{{ customFormError() }}</p>
+    }
+
+    <button type="button" class="add-button" (click)="submitCustomItem()">Add item</button>
+  </section>
+
+  <section class="navigation">
+    <button type="button" class="secondary-button" (click)="navigateBack()">Back</button>
+    <button type="button" class="reset-button" (click)="resetUsuals()">Reset to recommended</button>
+    <button
+      type="button"
+      class="primary-button"
+      [disabled]="!store.validation().valid"
+      (click)="continue()"
+    >Continue</button>
+  </section>
+</section>
