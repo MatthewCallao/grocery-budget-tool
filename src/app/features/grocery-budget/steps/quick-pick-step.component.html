@@ -73,10 +73,14 @@
     <h2 id="custom-title">+ Add my own item</h2>
     <div class="custom-form">
       <label>
-        Category
-        <select [value]="customCategory()" (change)="setCustomCategory($event)">
-          @for (category of categoryOptions; track category.value) {
-            <option [value]="category.value">{{ category.label }}</option>
+        Slot
+        <select [value]="customSlotId()" (change)="setCustomSlot($event)">
+          @for (group of slotGroups(); track group.category) {
+            <optgroup [label]="group.label">
+              @for (slot of group.slots; track slot.slotId) {
+                <option [value]="slot.slotId">{{ slot.label }}</option>
+              }
+            </optgroup>
           }
         </select>
       </label>

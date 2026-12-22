@@ -1,0 +1,158 @@
+:host {
+  color: #2c332f;
+}
+
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: flex-end;
+  background: rgba(44, 51, 47, 0.45);
+  backdrop-filter: blur(4px);
+}
+
+.drawer-panel {
+  width: min(440px, 100vw);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #faf8f4;
+  border-left: 1px solid #eae4dc;
+  box-shadow: -12px 0 40px rgba(44, 51, 47, 0.16);
+}
+
+.drawer-header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid #eae4dc;
+  background: #faf8f4;
+}
+
+.drawer-header h2 {
+  margin: 0;
+  color: #2c332f;
+  font-size: 1.35rem;
+}
+
+.close-btn {
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid #dfd7cd;
+  background: #ffffff;
+  color: #2c332f;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.close-btn:hover {
+  background: #eaf2ee;
+  color: #3d6b59;
+}
+
+.drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.25rem 1.5rem;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.slot-section {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #eae4dc;
+}
+
+.slot-title {
+  margin: 0 0 0.65rem;
+  color: #2c332f;
+  font-size: 1rem;
+}
+
+.chip-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.usual-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid #dfd7cd;
+  background: #ffffff;
+  color: #2c332f;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.usual-chip.is-pinned {
+  border-color: #3d6b59;
+  background: #eaf2ee;
+  color: #24473a;
+  font-weight: 600;
+}
+
+.chip-badges {
+  display: inline-flex;
+  gap: 0.3rem;
+  margin-left: 0.15rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.68rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.badge-custom {
+  background: #fdf1ec;
+  color: #b85d3d;
+}
+
+.badge-locked {
+  background: rgba(61, 107, 89, 0.12);
+  color: #24473a;
+}
+
+.custom {
+  display: grid;
+  gap: 0.5rem;
+  padding-bottom: 1rem;
+}
+
+.custom h3 {
+  margin: 0;
+  color: #2c332f;
+}
+
+.custom input,
+.custom select {
+  min-height: 38px;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid #dfd7cd;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #2c332f;
+}
+
+.custom button {
+  justify-self: start;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid #3d6b59;
+  border-radius: 999px;
+  background: #3d6b59;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}

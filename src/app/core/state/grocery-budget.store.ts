@@ -265,10 +265,13 @@ export class GroceryBudgetStore {
   addCustomUsual(
     category: SlotCategory,
     detail: { name: string; unitPrice: number; unitLabel: string },
+    targetSlotId?: string,
   ): string | null {
-    const slot = this.slots().find((s) => s.category === category);
+    const slot = targetSlotId
+      ? this.slots().find((s) => s.slotId === targetSlotId) ?? this.slots().find((s) => s.category === category)
+      : this.slots().find((s) => s.category === category);
     if (!slot) return null;
-    const id = `custom_${category}_${Date.now().toString(36)}`;
+    const id = `custom_${slot.category}_${Date.now().toString(36)}`;
     const customOption: SlotOption = {
       id,
       name: detail.name,

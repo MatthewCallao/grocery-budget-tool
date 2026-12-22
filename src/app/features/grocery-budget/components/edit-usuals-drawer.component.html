@@ -1,0 +1,45 @@
+<section class="drawer-backdrop" role="presentation">
+  <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="Edit Usuals">
+    <header class="drawer-header">
+      <h2>Edit Usuals</h2>
+      <button type="button" aria-label="Close Edit Usuals" class="close-btn" (click)="close.emit()">Close</button>
+    </header>
+    <div class="drawer-body">
+      @for (slot of store.slots(); track slot.slotId) {
+        <section class="slot-section">
+          <h3 class="slot-title">{{ slot.label }}</h3>
+          <div class="chip-grid">
+            @for (option of slot.options; track option.id) {
+              <button
+                type="button"
+                class="usual-chip"
+                [class.is-pinned]="slot.selectedOptionId === option.id"
+                [attr.aria-pressed]="slot.selectedOptionId === option.id"
+                (click)="store.toggleUsual(slot.slotId, option.id)"
+              >
+                {{ option.name }} · {{ option.unitPrice | currency:'PHP':'symbol-narrow':'1.0-2' }}/{{ option.unitLabel }}
+                @if (option.isCustom || option.priceLocked) {
+                  <span class="chip-badges">
+                    @if (option.isCustom) { <span class="badge badge-custom">Custom</span> }
+                    @if (option.priceLocked) { <span class="badge badge-locked">Locked</span> }
+                  </span>
+                }
+              </button>
+            }
+          </div>
+        </section>
+      }
+      <section class="custom">
+        <h3>Add my own item</h3>
+        <select [value]="category()" (change)="category.set($any($event.target).value)">
+          @for (item of categories; track item) { <option [value]="item">{{ item }}</option> }
+        </select>
+        <input [value]="name()" (input)="name.set($any($event.target).value)" placeholder="Item name" />
+        <input type="number" min="0" [value]="price() ?? ''" (input)="setPrice($event)" placeholder="PHP" />
+        <input [value]="unit()" (input)="unit.set($any($event.target).value)" placeholder="Unit" />
+        @if (error()) { <p role="alert">{{ error() }}</p> }
+        <button type="button" (click)="addCustom()">Add item</button>
+      </section>
+    </div>
+  </aside>
+</section>

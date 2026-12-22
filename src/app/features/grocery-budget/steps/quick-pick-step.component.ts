@@ -26,6 +26,7 @@ export class QuickPickStepComponent {
   readonly continueStep = output<void>();
 
   readonly customCategory = signal<SlotCategory>('grains');
+  readonly customSlotId = signal('primary_grain');
   readonly customName = signal('');
   readonly customPrice = signal<number | null>(null);
   readonly customUnitLabel = signal('unit');
@@ -57,8 +58,12 @@ export class QuickPickStepComponent {
     })).filter((group) => group.slots.length > 0);
   });
 
-  setCustomCategory(event: Event): void {
-    this.customCategory.set((event.target as HTMLSelectElement).value as SlotCategory);
+  setCustomSlot(event: Event): void {
+    const slotId = (event.target as HTMLSelectElement).value;
+    const slot = this.store.slots().find((item) => item.slotId === slotId);
+    if (!slot) return;
+    this.customSlotId.set(slotId);
+    this.customCategory.set(slot.category);
   }
 
   setCustomName(event: Event): void {
@@ -88,11 +93,19 @@ export class QuickPickStepComponent {
       return;
     }
 
-    const id = this.store.addCustomUsual(this.customCategory(), {
-      name,
-      unitPrice: price,
-      unitLabel: unitLabel || 'unit',
-    });
+    const selectedSlot = this.store.slots().find((slot) => slot.slotId === this.customSlotId());
+    if (selectedSlot) {
+      this.customCategory.set(selectedSlot.category);
+    }
+    const id = this.store.addCustomUsual(
+      this.customCategory(),
+      {
+        name,
+        unitPrice: price,
+        unitLabel: unitLabel || 'unit',
+      },
+      this.customSlotId(),
+    );
     if (!id) {
       this.customFormError.set('Could not add this item.');
       return;
