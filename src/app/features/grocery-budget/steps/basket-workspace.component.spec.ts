@@ -1,12 +1,19 @@
 import '@angular/compiler';
 import { Injector, runInInjectionContext } from '@angular/core';
 import { GroceryBudgetStore } from '../../../core/state/grocery-budget.store';
+import { PriceTagScannerService } from '../services/price-tag-scanner.service';
 import { BasketWorkspaceComponent } from './basket-workspace.component';
 
 function createHarness() {
   const store = new GroceryBudgetStore(null);
   const injector = Injector.create({
-    providers: [{ provide: GroceryBudgetStore, useValue: store }],
+    providers: [
+      { provide: GroceryBudgetStore, useValue: store },
+      {
+        provide: PriceTagScannerService,
+        useValue: { scanPriceTag: vi.fn() },
+      },
+    ],
   });
   const component = runInInjectionContext(
     injector,
