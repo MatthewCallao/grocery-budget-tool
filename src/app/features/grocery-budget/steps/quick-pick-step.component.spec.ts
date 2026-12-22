@@ -33,7 +33,9 @@ describe('QuickPickStepComponent', () => {
 
   it('adding a custom item creates a pinned, price-locked usual', () => {
     const { component, store } = createHarness();
+    const produceSlot = store.slots().find((slot) => slot.category === 'produce')!;
     component.customCategory.set('produce');
+    component.customSlotId.set(produceSlot.slotId);
     component.customName.set('  Sigarilyas  ');
     component.customPrice.set(80);
     component.customUnitLabel.set('kg');
@@ -44,9 +46,31 @@ describe('QuickPickStepComponent', () => {
     const custom = produce.options.find((option) => option.isCustom)!;
     expect(custom.name).toBe('Sigarilyas');
     expect(custom.unitPrice).toBe(80);
+    expect(custom.isCustom).toBe(true);
     expect(custom.isUsual).toBe(true);
     expect(custom.priceLocked).toBe(true);
     expect(produce.selectedOptionId).toBe(custom.id);
+  });
+
+  it('adding a custom item targets the selected seafood slot', () => {
+    const { component, store } = createHarness();
+    component.customCategory.set('protein');
+    component.customSlotId.set('seafood');
+    component.customName.set('Squid');
+    component.customPrice.set(250);
+    component.customUnitLabel.set('kg');
+
+    component.submitCustomItem();
+
+    const chicken = store.slots().find((slot) => slot.slotId === 'poultry')!;
+    const seafood = store.slots().find((slot) => slot.slotId === 'seafood')!;
+    const custom = seafood.options.find((option) => option.name === 'Squid')!;
+
+    expect(chicken.options.some((option) => option.name === 'Squid')).toBe(false);
+    expect(custom).toBeDefined();
+    expect(custom.isCustom).toBe(true);
+    expect(custom.isUsual).toBe(true);
+    expect(custom.priceLocked).toBe(true);
   });
 
   it('hides infant formula slots when showInfantSlots is false', () => {
