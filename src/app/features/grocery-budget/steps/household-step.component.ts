@@ -1,7 +1,12 @@
 import { DecimalPipe } from '@angular/common';
 import { Component, computed, inject, output } from '@angular/core';
 import { Router } from '@angular/router';
-import { GroceryBudgetStore, HouseholdPreset, StoreTier } from '../../../core/state/grocery-budget.store';
+import {
+  GroceryBudgetStore,
+  HOUSEHOLD_PRESETS,
+  HouseholdPreset,
+  StoreTier,
+} from '../../../core/state/grocery-budget.store';
 import { HouseholdCounts } from '../../../core/models/grocery-models';
 import { showInfantSlots } from '../../../core/domain/household-multiplier';
 
@@ -9,6 +14,7 @@ interface PresetOption {
   id: HouseholdPreset;
   label: string;
   detail: string;
+  icon: string;
 }
 
 interface AgeBracket {
@@ -30,10 +36,10 @@ export class HouseholdStepComponent {
   readonly continue = output<void>({ alias: 'continue' });
 
   readonly presets: PresetOption[] = [
-    { id: 'solo', label: 'Solo', detail: '1 adult' },
-    { id: 'couple', label: 'Couple', detail: '2 adults' },
-    { id: 'young_family', label: 'Young Family', detail: '2A + 1I' },
-    { id: 'family_of_4', label: 'Family of 4', detail: '2A + 1T + 1I' },
+    { id: 'solo', label: 'Solo', detail: '1 adult', icon: '👤' },
+    { id: 'couple', label: 'Couple', detail: '2 adults', icon: '👥' },
+    { id: 'young_family', label: 'Young Family', detail: '2 adults, 1 baby', icon: '👨‍👩‍🍼' },
+    { id: 'family_of_4', label: 'Family of 4', detail: '2 adults, 1 teen, 1 baby', icon: '🏡' },
   ];
 
   readonly ageBrackets: AgeBracket[] = [
@@ -62,6 +68,13 @@ export class HouseholdStepComponent {
 
   applyPreset(preset: HouseholdPreset): void {
     this.store.applyPreset(preset);
+  }
+
+  isPresetActive(preset: HouseholdPreset): boolean {
+    const household = this.store.household();
+    const counts = HOUSEHOLD_PRESETS[preset];
+    return (Object.keys(counts) as (keyof HouseholdCounts)[])
+      .every((key) => household[key] === counts[key]);
   }
 
   changeCount(key: keyof HouseholdCounts, delta: number): void {

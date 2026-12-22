@@ -1,1 +1,48 @@
-/* Add application styles & imports to this file! */
+:root {
+  color-scheme: light;
+  --cream: #faf8f4;
+  --surface: #ffffff;
+  --border: #eae4dc;
+  --sage: #3d6b59;
+  --sage-soft: #eaf2ee;
+  --terracotta: #d97757;
+  --terracotta-dark: #b85d3d;
+  --terracotta-soft: #fdf1ec;
+  --text: #2c332f;
+  --muted: #6e7571;
+  --shadow: 0 4px 16px rgba(44, 51, 47, 0.05);
+  --sticky-clearance: 112px;
+}
+
+html {
+  scroll-padding-top: var(--sticky-clearance);
+  background: var(--cream);
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--text);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button,
+a,
+input,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.php-total,
+.quantity,
+.summary-strip strong,
+.cutoff-share strong,
+.multiplier-item strong {
+  font-variant-numeric: tabular-nums;
+}

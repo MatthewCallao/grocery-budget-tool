@@ -6,8 +6,8 @@
     </div>
     <div class="period-switcher" role="group" aria-label="Basket period">
       <button type="button" [class.active]="store.budgetConfig().periodMode === 'monthly'" [attr.aria-pressed]="store.budgetConfig().periodMode === 'monthly'" (click)="setPeriod('monthly')">Full 30 Days</button>
-      <button type="button" [class.active]="store.budgetConfig().periodMode === 'cutoff1'" [attr.aria-pressed]="store.budgetConfig().periodMode === 'cutoff1'" (click)="setPeriod('cutoff1')">Cutoff 1 · Days 1–15</button>
-      <button type="button" [class.active]="store.budgetConfig().periodMode === 'cutoff2'" [attr.aria-pressed]="store.budgetConfig().periodMode === 'cutoff2'" (click)="setPeriod('cutoff2')">Cutoff 2 · Days 16–30</button>
+      <button type="button" [class.active]="store.budgetConfig().periodMode === 'cutoff1'" [attr.aria-pressed]="store.budgetConfig().periodMode === 'cutoff1'" (click)="setPeriod('cutoff1')">Cutoff 1 (Days 1–15)</button>
+      <button type="button" [class.active]="store.budgetConfig().periodMode === 'cutoff2'" [attr.aria-pressed]="store.budgetConfig().periodMode === 'cutoff2'" (click)="setPeriod('cutoff2')">Cutoff 2 (Days 16–30)</button>
     </div>
   </header>
 

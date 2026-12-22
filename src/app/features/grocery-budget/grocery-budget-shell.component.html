@@ -1,11 +1,17 @@
 <div class="app-shell">
   <nav class="step-nav" aria-label="Grocery budgeting steps">
-    <a routerLink="/household" routerLinkActive="active">1 · Household</a>
-    <a routerLink="/quick-pick" routerLinkActive="active">2 · Quick-Pick Usuals</a>
-    <a routerLink="/basket" routerLinkActive="active">3 · Basket Workspace</a>
+    <div class="brand" aria-label="Family grocery planner">
+      <span class="brand-mark" aria-hidden="true">🏠</span>
+      <span>Family Kitchen</span>
+    </div>
+    <div class="step-links">
+      <a routerLink="/household" routerLinkActive="active">1 · Household</a>
+      <a routerLink="/quick-pick" routerLinkActive="active">2 · Quick-Pick Usuals</a>
+      <a routerLink="/basket" routerLinkActive="active">3 · Basket Workspace</a>
+    </div>
     <div class="quick-actions">
-      <button type="button" (click)="editOpen.set(true)">Edit Usuals</button>
-      <button type="button" (click)="exportOpen.set(true)">Export</button>
+      <button type="button" (click)="editOpen.set(true)">✎ Edit Usuals</button>
+      <button type="button" (click)="exportOpen.set(true)">⇩ Export</button>
     </div>
   </nav>
   <router-outlet />

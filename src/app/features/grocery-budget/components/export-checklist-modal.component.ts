@@ -6,29 +6,8 @@ import { PeriodMode } from '../../../core/models/grocery-models';
   selector: 'app-export-checklist-modal',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <section class="backdrop" role="presentation" (click)="close.emit()">
-      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="export-title" (click)="$event.stopPropagation()">
-        <header>
-          <h2 id="export-title">Store Checklist</h2>
-          <button type="button" aria-label="Close export" (click)="close.emit()">Close</button>
-        </header>
-        <pre>{{ checklistText() }}</pre>
-        @if (status()) { <p role="status">{{ status() }}</p> }
-        <div class="actions">
-          <button type="button" (click)="copy()">Copy</button>
-          <button type="button" (click)="share()">Share</button>
-          <button type="button" (click)="startNew()">Start New Cutoff</button>
-        </div>
-      </section>
-    </section>
-  `,
-  styles: [`
-    .backdrop { position:fixed; inset:0; background:#18322a66; display:grid; place-items:center; z-index:40; padding:20px; }
-    .modal { background:#fff; border-radius:14px; max-height:85vh; overflow:auto; width:min(620px, 96vw); padding:18px; }
-    header,.actions { display:flex; justify-content:space-between; gap:8px; }
-    pre { background:#f7faf8; border-radius:8px; overflow:auto; padding:12px; white-space:pre-wrap; }
-  `],
+  templateUrl: './export-checklist-modal.component.html',
+  styleUrl: './export-checklist-modal.component.css',
 })
 export class ExportChecklistModalComponent {
   readonly store = inject(GroceryBudgetStore);

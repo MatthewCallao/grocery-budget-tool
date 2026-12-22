@@ -12,8 +12,11 @@
         <button
           type="button"
           class="preset-button"
+          [class.active]="isPresetActive(preset.id)"
+          [attr.aria-pressed]="isPresetActive(preset.id)"
           (click)="applyPreset(preset.id)"
         >
+          <span class="preset-icon" aria-hidden="true">{{ preset.icon }}</span>
           <strong>{{ preset.label }}</strong>
           <span>{{ preset.detail }}</span>
         </button>

@@ -1,0 +1,108 @@
+:host {
+  color: #2c332f;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background: rgba(44, 51, 47, 0.45);
+  backdrop-filter: blur(4px);
+}
+
+.modal {
+  width: min(620px, calc(100vw - 2.5rem));
+  max-width: 620px;
+  max-height: 85vh;
+  overflow: auto;
+  padding: 1.5rem;
+  background: #faf8f4;
+  border: 1px solid #eae4dc;
+  border-radius: 20px;
+  box-shadow: 0 24px 64px rgba(44, 51, 47, 0.22);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+h2 {
+  margin: 0;
+  color: #2c332f;
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.close-btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding: 0.45rem 0.65rem;
+  color: #2c332f;
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+pre {
+  max-height: 44vh;
+  overflow: auto;
+  margin: 1.25rem 0;
+  padding: 1rem;
+  color: #2c332f;
+  background: #ffffff;
+  border: 1px solid #eae4dc;
+  border-radius: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+[role="status"] {
+  margin: 0 0 1rem;
+  color: #3d6b59;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+
+.actions button {
+  min-height: 2.5rem;
+  padding: 0.65rem 1rem;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-copy {
+  color: #ffffff;
+  background: #3d6b59;
+  border: 1px solid #3d6b59;
+}
+
+.btn-share {
+  color: #2c332f;
+  background: #ffffff;
+  border: 1px solid #dfd7cd;
+}
+
+.btn-cutoff {
+  color: #b85d3d;
+  background: #fdf1ec;
+  border: 1px solid #e4c4b8;
+}
+
+button:focus-visible {
+  outline: 3px solid rgba(61, 107, 89, 0.28);
+  outline-offset: 2px;
+}
