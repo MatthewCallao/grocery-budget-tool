@@ -1,0 +1,41 @@
+<section class="balance-meter" aria-label="Five-pillar slot balance">
+  <div class="balance-heading">
+    <div>
+      <strong>{{ store.balance().score }}/100</strong>
+      <span>{{ store.balance().label }}</span>
+    </div>
+    <div class="badges">
+      <span class="badge">Custom: {{ store.balance().customCount }}</span>
+      <span class="badge" [class.active]="store.balance().wholeGrainActive">
+        Whole grain {{ store.balance().wholeGrainActive ? 'active' : 'off' }}
+      </span>
+    </div>
+  </div>
+
+  <div class="segments" role="meter" [attr.aria-valuenow]="store.balance().score" aria-valuemin="0" aria-valuemax="100">
+    @for (pillar of store.balance().pillars; track pillar.key) {
+      <span [class.covered]="pillar.status !== 'missing'" [style.width.%]="20"></span>
+    }
+  </div>
+
+  <div class="pillars">
+    @for (pillar of store.balance().pillars; track pillar.key) {
+      <div class="pillar" [class.missing]="pillar.status === 'missing'">
+        <strong>{{ pillar.label }}</strong>
+        @if (store.budgetConfig().periodMode === 'cutoff2' && pillar.status === 'covered_in_c1') {
+          <span>Formula covered in C1</span>
+        } @else {
+          <span>{{ pillar.status === 'missing' ? 'Missing' : 'Covered' }}</span>
+        }
+      </div>
+    }
+  </div>
+
+  @if (store.balance().missingSlotIds.length > 0) {
+    <div class="quick-fixes" aria-label="Balance quick fixes">
+      @for (slotId of store.balance().missingSlotIds; track slotId) {
+        <button type="button" (click)="applyQuickFix(slotId)">Add {{ slotId }}</button>
+      }
+    </div>
+  }
+</section>

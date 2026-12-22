@@ -113,11 +113,15 @@ export class GroceryBudgetStore {
 
     this.cutoffRows = computed(() => {
       const mode = this.budgetConfig().periodMode;
-      if (mode === 'monthly') return [];
       const skipped = new Set(this.runState().skippedSlotIds);
       return this.slots()
         .filter((s) => showInfantSlots(this.household()) || s.multiplierBucket !== 'infant_items')
-        .map((s) => this.buildCutoffRow(s, mode, skipped));
+        .filter((s) => mode === 'monthly' || s.included)
+        .map((s) =>
+          mode === 'monthly'
+            ? this.buildMonthlyRow(s, skipped)
+            : this.buildCutoffRow(s, mode, skipped),
+        );
     });
 
     this.activeTotal = computed(() =>
@@ -402,6 +406,32 @@ export class GroceryBudgetStore {
   private visibleSlots(): GrocerySlot[] {
     const withInfants = showInfantSlots(this.household());
     return this.slots().filter((s) => withInfants || s.multiplierBucket !== 'infant_items');
+  }
+
+  private buildMonthlyRow(
+    slot: GrocerySlot,
+    skipped: Set<string>,
+  ): CutoffRow {
+    const activeOption =
+      slot.options.find((o) => o.id === slot.selectedOptionId) ?? slot.options[0];
+    const included = slot.included && !skipped.has(slot.slotId);
+    return {
+      slotId: slot.slotId,
+      category: slot.category,
+      label: slot.label,
+      cutoffPolicy: slot.cutoffPolicy,
+      cadenceLabel: cadenceLabelFor(slot.cutoffPolicy),
+      included,
+      effectiveQty: included ? slot.monthlyQty : 0,
+      unitPrice: activeOption?.unitPrice ?? 0,
+      subtotal: included ? slot.monthlyQty * (activeOption?.unitPrice ?? 0) : 0,
+      coveredInCutoff1: false,
+      activeOption,
+      usualOptions: slot.options.filter((o) => o.isUsual === true),
+      alternativeOptions: slot.options.filter(
+        (o) => o.isUsual !== true && o.id !== slot.selectedOptionId,
+      ),
+    };
   }
 
   private recomputeQty(slot: GrocerySlot): GrocerySlot {

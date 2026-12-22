@@ -1,0 +1,24 @@
+:host { display:block; color:#18322a; font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif; }
+.workspace { max-width:980px; margin:0 auto; padding:24px; }
+.workspace-header { display:flex; justify-content:space-between; gap:16px; align-items:flex-end; margin-bottom:16px; }
+.workspace-header h1 { margin:0; font-size:clamp(1.8rem,5vw,2.5rem); }
+.eyebrow { color:#28745c; font-size:.78rem; font-weight:800; letter-spacing:.12em; margin:0 0 6px; text-transform:uppercase; }
+.period-switcher { display:flex; gap:6px; flex-wrap:wrap; }
+.period-switcher button,.row-actions button { background:#fff; border:1px solid #cfded7; border-radius:8px; cursor:pointer; min-height:38px; padding:7px 10px; }
+.period-switcher button.active { background:#28745c; border-color:#28745c; color:#fff; }
+.summary-strip { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:14px 0; }
+.summary-strip div { background:#18322a; border-radius:10px; color:#fff; display:flex; flex-direction:column; padding:12px; }
+.summary-strip span { font-size:.75rem; opacity:.8; }
+.basket-category { background:#fff; border:1px solid #dde7e2; border-radius:14px; margin-bottom:14px; padding:16px; }
+.basket-category h2 { font-size:1rem; margin:0 0 8px; }
+.basket-row { align-items:center; border-top:1px solid #edf2ef; display:grid; gap:10px; grid-template-columns:1.4fr 1fr 160px auto; padding:12px 0; }
+.basket-row.skipped { opacity:.55; }
+.row-copy { display:flex; flex-direction:column; }
+.row-copy h3 { font-size:.92rem; margin:0; }
+.cadence,.covered-c1 { color:#28745c; font-size:.72rem; }
+.swapper,.price { display:flex; flex-direction:column; font-size:.72rem; font-weight:700; gap:4px; }
+.swapper select,.price input { border:1px solid #cfded7; border-radius:8px; min-height:38px; }
+.row-actions { display:flex; gap:6px; }
+.row-actions button[aria-pressed="true"] { background:#e8f4ef; border-color:#28745c; }
+@media(max-width:800px){ .workspace-header{align-items:flex-start;flex-direction:column;} .basket-row{grid-template-columns:1fr 1fr;} }
+@media(max-width:520px){ .workspace{padding:16px;} .summary-strip,.basket-row{grid-template-columns:1fr;} }

@@ -125,6 +125,7 @@ export class QuickPickStepComponent {
     if (this.store.validation().valid) {
       this.store.completeOnboarding();
       this.continueStep.emit();
+      void this.router.navigateByUrl('/basket');
     }
   }
 }
