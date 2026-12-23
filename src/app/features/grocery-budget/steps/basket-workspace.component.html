@@ -101,15 +101,15 @@
 
                 <label class="swapper" [for]="'swap-' + row.slotId">
                   Swap
-                  <select [id]="'swap-' + row.slotId" [name]="'swap-' + row.slotId" [value]="row.activeOption.id" (change)="swapOption(row.slotId, $event)">
+                  <select [id]="'swap-' + row.slotId" [name]="'swap-' + row.slotId" [value]="row.selectedOptionId" (change)="swapOption(row.slotId, $event)">
                     <optgroup label="Your Usuals">
                       @for (option of row.usualOptions; track option.id) {
-                        <option [value]="option.id">{{ option.name }} · {{ option.unitPrice | currency:'PHP':'symbol-narrow':'1.0-2' }}</option>
+                        <option [value]="option.id" [selected]="option.id === row.selectedOptionId">{{ option.name }} · {{ option.unitPrice | currency:'PHP':'symbol-narrow':'1.0-2' }}</option>
                       }
                     </optgroup>
                     <optgroup label="Balanced Alternatives">
                       @for (option of row.alternativeOptions; track option.id) {
-                        <option [value]="option.id">{{ option.name }} · {{ option.unitPrice | currency:'PHP':'symbol-narrow':'1.0-2' }}</option>
+                        <option [value]="option.id" [selected]="option.id === row.selectedOptionId">{{ option.name }} · {{ option.unitPrice | currency:'PHP':'symbol-narrow':'1.0-2' }}</option>
                       }
                     </optgroup>
                   </select>

@@ -60,6 +60,7 @@ export interface CutoffRow {
   unitPrice: number;
   subtotal: number;
   coveredInCutoff1: boolean;
+  selectedOptionId: string;
   activeOption: SlotOption;
   usualOptions: SlotOption[];
   alternativeOptions: SlotOption[];

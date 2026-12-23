@@ -56,6 +56,24 @@ describe('BasketWorkspaceComponent', () => {
       .options.find((option) => option.id === usual.id)!.priceLocked).toBe(true);
   });
 
+  it('selecting another Swap option updates the displayed option and Override input', () => {
+    const { component, store } = createHarness();
+    const row = store.cutoffRows().find((item) => item.slotId === 'primary_grain')!;
+    const alternative = row.alternativeOptions.find((option) => option.id !== row.selectedOptionId);
+    expect(alternative).toBeDefined();
+
+    const swap = { value: alternative!.id } as HTMLSelectElement;
+    const override = { value: String(row.activeOption.unitPrice) } as HTMLInputElement;
+
+    component.swapOption(row.slotId, { target: swap } as unknown as Event);
+    const updatedRow = store.cutoffRows().find((item) => item.slotId === row.slotId)!;
+    override.value = String(updatedRow.activeOption.unitPrice);
+
+    expect(updatedRow.selectedOptionId).toBe(alternative!.id);
+    expect(swap.value).toBe(updatedRow.selectedOptionId);
+    expect(override.value).toBe(String(updatedRow.activeOption.unitPrice));
+  });
+
   it('Start New Cutoff clears temporary skips without wiping pinned usuals or locked prices', () => {
     const { store } = createHarness();
     const rice = store.slots().find((slot) => slot.slotId === 'primary_grain')!;

@@ -449,10 +449,11 @@ export class GroceryBudgetStore {
       unitPrice: activeOption?.unitPrice ?? 0,
       subtotal: included ? slot.monthlyQty * (activeOption?.unitPrice ?? 0) : 0,
       coveredInCutoff1: false,
+      selectedOptionId: slot.selectedOptionId,
       activeOption,
       usualOptions: slot.options.filter((o) => o.isUsual === true),
       alternativeOptions: slot.options.filter(
-        (o) => o.isUsual !== true && o.id !== slot.selectedOptionId,
+        (o) => o.isUsual !== true,
       ),
     };
   }
@@ -502,10 +503,11 @@ export class GroceryBudgetStore {
       unitPrice: activeOption?.unitPrice ?? 0,
       subtotal: effectiveQty * (activeOption?.unitPrice ?? 0),
       coveredInCutoff1: mode === 'cutoff2' && frontloaded && slot.included,
+      selectedOptionId: slot.selectedOptionId,
       activeOption,
       usualOptions: slot.options.filter((o) => o.isUsual === true),
       alternativeOptions: slot.options.filter(
-        (o) => o.isUsual !== true && o.id !== slot.selectedOptionId,
+        (o) => o.isUsual !== true,
       ),
     };
   }
