@@ -90,7 +90,7 @@
         @if (isExpanded(group.category)) {
           <div class="category-rows">
             @for (row of group.rows; track row.slotId) {
-              <article class="basket-row" [class.skipped]="isSkipped(row.slotId)">
+              <article [id]="'basket-row-' + row.slotId" class="basket-row" [class.skipped]="isSkipped(row.slotId)">
                 <div class="row-copy">
                   <h3>{{ row.label }}</h3>
                   <span class="cadence">{{ row.cadenceLabel }}</span>
@@ -118,18 +118,6 @@
                 <div class="price">
                   <label [for]="'price-' + row.slotId">Override (₱)</label>
                   <input [id]="'price-' + row.slotId" [name]="'price-' + row.slotId" type="number" min="0" step="0.01" [value]="row.activeOption.unitPrice" (change)="overridePrice(row.slotId, row.activeOption.id, $event)" />
-                  <label class="scan-tag-button" [for]="'scan-' + row.slotId">
-                    <span>{{ scanBusy() && scanTargetSlotId() === row.slotId ? 'Scanning...' : 'Scan tag' }}</span>
-                    <input
-                      [id]="'scan-' + row.slotId"
-                      [name]="'scan-' + row.slotId"
-                      type="file"
-                      accept="image/*"
-                      capture="environment"
-                      [disabled]="scanBusy()"
-                      (change)="scanTag(row.slotId, row.activeOption.id, $event)"
-                    />
-                  </label>
                 </div>
 
                 <div class="row-actions">
@@ -140,36 +128,6 @@
                     {{ isChecked(row.slotId) ? '✓ Checked' : 'Check off' }}
                   </button>
                 </div>
-
-                @if (scanTargetSlotId() === row.slotId) {
-                  @if (scanStatus()) {
-                    <p class="scan-status" role="status">{{ scanStatus() }}</p>
-                  }
-                  @if (scanPrice() !== null && scanStatus() === '') {
-                    <div class="scan-confirmation" role="group" aria-label="Confirm scanned price">
-                      <strong>Detected ₱{{ scanPrice() | number:'1.2-2' }}</strong>
-                      @if (scanRawText()) {
-                        <small>OCR: {{ scanRawText() }}</small>
-                      }
-                      <label [for]="'confirm-' + row.slotId">
-                        Confirmed price (₱)
-                        <input
-                          [id]="'confirm-' + row.slotId"
-                          [name]="'confirm-' + row.slotId"
-                          type="number"
-                          min="0"
-                          step="0.01"
-                          [value]="scanPrice() ?? ''"
-                          (input)="setScanPrice($event)"
-                        />
-                      </label>
-                      <div class="scan-confirmation-actions">
-                        <button type="button" class="apply-lock" (click)="applyScannedPrice()">Apply &amp; Lock</button>
-                        <button type="button" (click)="cancelScannedPrice()">Cancel</button>
-                      </div>
-                    </div>
-                  }
-                }
               </article>
             }
           </div>
