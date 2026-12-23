@@ -1,8 +1,8 @@
 :host { display:block; min-height:100vh; background:#faf8f4; }
 .app-shell { min-height:100vh; }
 .step-nav { align-items:center; background:rgba(255,255,255,.96); border-bottom:1px solid #eae4dc; display:grid; gap:12px; grid-template-columns:auto 1fr auto; padding:10px 18px; position:sticky; top:0; z-index:20; backdrop-filter:blur(10px); }
-.brand { align-items:center; color:#2c332f; display:flex; font-family:Georgia,"Times New Roman",serif; font-size:1.05rem; gap:7px; white-space:nowrap; }
-.brand-mark { align-items:center; background:#fdf1ec; border-radius:50%; display:inline-flex; height:34px; justify-content:center; width:34px; }
+.brand { align-items:center; color:#2c332f; display:flex; font-family:Georgia,"Times New Roman",serif; font-size:1.05rem; gap:8px; text-decoration:none; white-space:nowrap; }
+.brand img { height:38px; width:38px; }
 .step-links { display:flex; justify-content:center; gap:4px; }
 .step-nav a { border-radius:999px; color:#6e7571; font-size:.82rem; padding:8px 10px; text-decoration:none; white-space:nowrap; }
 .step-nav a.active { background:#eaf2ee; color:#3d6b59; font-weight:800; }
