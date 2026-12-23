@@ -282,7 +282,7 @@
   border-top: 1px solid #eee8df;
   display: grid;
   gap: 10px;
-  grid-template-columns: 1.4fr 1fr 160px auto;
+  grid-template-columns: minmax(140px, 1.4fr) minmax(190px, 1fr) auto auto;
   padding: 13px 0;
 }
 
@@ -297,6 +297,7 @@
 .row-copy {
   display: flex;
   flex-direction: column;
+  align-self: center;
   gap: 2px;
 }
 
@@ -323,116 +324,58 @@
 .price {
   display: flex;
   flex-direction: column;
+  align-self: center;
   font-size: .72rem;
   font-weight: 750;
   gap: 4px;
+}
+
+.swapper {
+  flex: 0 0 auto;
+  min-width: 190px;
+  max-width: 240px;
+}
+
+.price {
+  flex: 0 0 auto;
+  align-items: flex-start;
 }
 
 .swapper select,
 .price input {
   border: 1px solid #d9d1c6;
   border-radius: 10px;
-  min-height: 40px;
-  padding: 6px 8px;
   background: #fff;
   color: #2c332f;
 }
 
-.price input {
-  font-variant-numeric: tabular-nums;
-}
-
-.scan-tag-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 38px;
-  border: 1px solid #3d6b59;
-  border-radius: 999px;
-  background: #eaf2ee;
-  color: #24473a;
-  cursor: pointer;
-  text-align: center;
-}
-
-.scan-tag-button input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.scan-status,
-.scan-confirmation {
-  grid-column: 1 / -1;
+.swapper select {
+  width: 240px;
+  min-width: 190px;
+  max-width: 215px;
+  height: 40px;
   box-sizing: border-box;
-  border-radius: 12px;
-  font-size: .78rem;
+  padding: 0 2.25rem 0 0.75rem;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%232c332f' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 0.9rem;
 }
 
-.scan-status {
-  margin: 0;
-  padding: 10px 12px;
-  background: #fdf1ec;
-  color: #8a3e29;
-}
-
-.scan-confirmation {
-  display: grid;
-  gap: 8px;
-  padding: 12px;
-  border: 1px solid #e4c4b8;
-  background: #fff;
-}
-
-.scan-confirmation strong,
-.scan-confirmation input {
+.price input[type="number"] {
+  width: 104px;
+  height: 40px;
+  min-height: 40px;
+  max-height: 40px;
+  box-sizing: border-box;
+  padding: 0 0.75rem;
   font-variant-numeric: tabular-nums;
-}
-
-.scan-confirmation small {
-  max-height: 3.6em;
-  overflow: auto;
-  color: #6d746f;
-}
-
-.scan-confirmation label {
-  display: grid;
-  gap: 4px;
-  font-size: .72rem;
-  font-weight: 750;
-}
-
-.scan-confirmation input {
-  min-height: 38px;
-  border: 1px solid #dfd7cd;
-  border-radius: 8px;
-  padding: 6px 8px;
-}
-
-.scan-confirmation-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.scan-confirmation-actions button {
-  border: 1px solid #dfd7cd;
-  border-radius: 999px;
-  background: #fff;
-  color: #2c332f;
-  padding: 8px 12px;
-}
-
-.scan-confirmation-actions .apply-lock {
-  border-color: #3d6b59;
-  background: #3d6b59;
-  color: #fff;
 }
 
 .row-actions {
   display: flex;
+  align-self: center;
   gap: 6px;
 }
 
@@ -497,9 +440,18 @@
 
   .basket-row {
     grid-template-columns: 1fr;
+    min-width: 0;
   }
 
-  .scan-tag-button {
-    width: 100%;
+  .swapper,
+  .swapper select,
+  .price {
+    max-width: 100%;
   }
+
+  .swapper select {
+    width: 100%;
+    min-width: 0;
+  }
+
 }

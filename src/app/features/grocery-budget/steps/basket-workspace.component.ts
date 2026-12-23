@@ -4,7 +4,6 @@ import { PeriodMode, SlotCategory } from '../../../core/models/grocery-models';
 import { showInfantSlots } from '../../../core/domain/household-multiplier';
 import { GroceryBudgetStore } from '../../../core/state/grocery-budget.store';
 import { SlotBalanceMeterComponent } from '../components/slot-balance-meter.component';
-import { PriceTagScannerService } from '../services/price-tag-scanner.service';
 
 interface CategoryTotal {
   category: SlotCategory;
@@ -24,15 +23,6 @@ interface CategoryTotal {
 })
 export class BasketWorkspaceComponent {
   readonly store = inject(GroceryBudgetStore);
-  private readonly priceTagScanner = inject(PriceTagScannerService);
-
-  readonly scanTargetSlotId = signal<string | null>(null);
-  readonly scanTargetOptionId = signal<string | null>(null);
-  readonly scanPrice = signal<number | null>(null);
-  readonly scanRawText = signal('');
-  readonly scanConfidence = signal<number | null>(null);
-  readonly scanStatus = signal('');
-  readonly scanBusy = signal(false);
 
   readonly categories: { category: SlotCategory; label: string }[] = [
     { category: 'grains', label: 'Grains & Staples' },
@@ -140,59 +130,6 @@ export class BasketWorkspaceComponent {
     if (input.value !== '' && Number.isFinite(input.valueAsNumber) && input.valueAsNumber >= 0) {
       this.store.overrideOptionPrice(slotId, optionId, input.valueAsNumber);
     }
-  }
-
-  async scanTag(slotId: string, optionId: string, event: Event): Promise<void> {
-    const input = event.target as HTMLInputElement;
-    const file = input.files?.[0];
-    input.value = '';
-    if (!file) return;
-
-    this.scanTargetSlotId.set(slotId);
-    this.scanTargetOptionId.set(optionId);
-    this.scanPrice.set(null);
-    this.scanRawText.set('');
-    this.scanConfidence.set(null);
-    this.scanStatus.set('Scanning price tag...');
-    this.scanBusy.set(true);
-    try {
-      const result = await this.priceTagScanner.scanPriceTag(file);
-      this.scanRawText.set(result.rawText);
-      this.scanConfidence.set(result.confidence ?? null);
-      if (result.price === undefined || (result.confidence ?? 0) < 60) {
-        this.scanStatus.set('Could not read a reliable price. Enter the manual Override (₱) value instead.');
-        return;
-      }
-      this.scanPrice.set(result.price);
-      this.scanStatus.set('');
-    } catch {
-      this.scanStatus.set('Could not scan this photo. Enter the manual Override (₱) value instead.');
-    } finally {
-      this.scanBusy.set(false);
-    }
-  }
-
-  setScanPrice(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    this.scanPrice.set(input.value === '' ? null : input.valueAsNumber);
-  }
-
-  applyScannedPrice(): void {
-    const slotId = this.scanTargetSlotId();
-    const optionId = this.scanTargetOptionId();
-    const price = this.scanPrice();
-    if (!slotId || !optionId || price === null || !Number.isFinite(price) || price < 0) return;
-    this.store.overrideOptionPrice(slotId, optionId, price);
-    this.cancelScannedPrice();
-  }
-
-  cancelScannedPrice(): void {
-    this.scanTargetSlotId.set(null);
-    this.scanTargetOptionId.set(null);
-    this.scanPrice.set(null);
-    this.scanRawText.set('');
-    this.scanConfidence.set(null);
-    this.scanStatus.set('');
   }
 
   isSkipped(slotId: string): boolean {
