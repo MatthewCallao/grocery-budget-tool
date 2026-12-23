@@ -33,7 +33,7 @@
 .form-error { color:#8a3e29; font-size:.82rem; }
 .add-button { background:#3d6b59; border:0; border-radius:10px; color:#fff; cursor:pointer; margin-top:10px; min-height:42px; padding:8px 14px; }
 .navigation { display:grid; gap:8px; grid-template-columns:auto 1fr auto; }
-.primary-button { background:#d97757; border:0; border-radius:10px; color:#fff; cursor:pointer; font-weight:800; min-height:46px; padding:8px 16px; }
+.primary-button { background:#d97757; border:0; border-radius:10px; color:#fff; cursor:pointer; font-weight:700; min-height:46px; padding:8px 16px; }
 .primary-button:disabled { background:#bbb9b3; cursor:not-allowed; }
 .reset-button { justify-self:center; }
 @media(max-width:650px){ .quick-pick-step{padding:calc(var(--sticky-clearance,112px) + 8px) 16px 24px;} .custom-form{grid-template-columns:1fr 1fr;} .navigation{grid-template-columns:1fr 1fr;} .reset-button{grid-column:1/-1; grid-row:2;} }

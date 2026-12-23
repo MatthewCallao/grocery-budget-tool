@@ -40,6 +40,6 @@
 .multiplier-list { display:grid; gap:8px; grid-template-columns:repeat(5,1fr); margin-top:12px; }
 .multiplier-item { background:#faf8f4; border:1px solid #eee8df; border-radius:10px; display:flex; flex-direction:column; padding:9px; text-align:center; }
 .multiplier-item span { color:#6e7571; font-size:.72rem; }
-.continue-button { background:#d97757; border:0; border-radius:12px; box-shadow:0 5px 14px rgba(185,93,61,.18); color:#fff; cursor:pointer; font-weight:800; min-height:50px; width:100%; }
+.continue-button { background:#d97757; border:0; border-radius:12px; box-shadow:0 5px 14px rgba(185,93,61,.18); color:#fff; cursor:pointer; font-weight:700; min-height:50px; width:100%; }
 .continue-button:disabled { background:#bbb9b3; box-shadow:none; cursor:not-allowed; }
 @media(max-width:650px){ .household-step{padding:calc(var(--sticky-clearance,112px) + 8px) 16px 24px;} .preset-row,.budget-grid,.brackets{grid-template-columns:1fr 1fr;} .preset-row{grid-template-columns:repeat(2,1fr);} .brackets{gap:8px;} .age-row{align-items:flex-start; flex-direction:column;} .stepper{align-self:flex-end;} .multiplier-list{grid-template-columns:repeat(2,1fr);} }
