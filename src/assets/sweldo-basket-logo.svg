@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Sweldo Basket favicon">
+  <defs>
+    <clipPath id="favicon-basket-clip">
+      <path d="M138 258 h236 c12 0 19 11 16 23 l-24 88 c-5 18-20 30-39 30 H185 c-19 0-34-12-39-30 l-24-88 c-3-12 4-23 16-23 z" />
+    </clipPath>
+    <style>
+      .outline { fill: none; stroke: #23382F; stroke-width: 13; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+
+  
+  <g id="produce">
+    
+    <path d="M180 256 C132 232 114 176 144 148 C166 128 196 144 208 172 L222 256 Z" fill="#46735D" stroke="#23382F" stroke-width="13" stroke-linejoin="round" />
+    
+    <path d="M286 256 C284 188 308 134 342 128 C370 123 384 156 366 196 L334 256 Z" fill="#3D6B59" stroke="#23382F" stroke-width="13" stroke-linejoin="round" />
+    
+    <path d="M208 262 C180 202 178 124 218 96 C250 74 286 104 290 158 C294 208 284 240 274 262 Z" fill="#89B872" stroke="#23382F" stroke-width="13" stroke-linejoin="round" />
+    <path d="M248 262 C246 210 242 166 236 134" fill="none" stroke="#DCE9CE" stroke-width="11" stroke-linecap="round" />
+    <path d="M244 198 L216 176 M246 224 L272 202" fill="none" stroke="#DCE9CE" stroke-width="6.5" stroke-linecap="round" />
+
+    
+    <path d="M282 260 L356 118 C370 92 408 106 404 140 C400 174 372 220 340 266 Z" fill="#E8A45C" stroke="#23382F" stroke-width="13" stroke-linejoin="round" />
+    <path d="M334 176 L372 164 M318 206 L358 196 M302 234 L340 226" fill="none" stroke="#23382F" stroke-width="8" stroke-linecap="round" />
+
+    
+    <path d="M132 226 L114 204 L136 212 L144 192 L156 212 L178 206 L164 228 Z" fill="#46735D" stroke="#23382F" stroke-width="7" stroke-linejoin="round" />
+    <circle cx="152" cy="254" r="36" fill="#DC6B4B" stroke="#23382F" stroke-width="13" />
+
+    
+    <circle cx="282" cy="256" r="24" fill="#D97757" stroke="#23382F" stroke-width="11" />
+
+    
+    <path d="M358 214 C358 192 372 178 390 180" fill="none" stroke="#23382F" stroke-width="9" stroke-linecap="round" />
+    <path d="M370 198 C390 176 420 180 430 196 C408 208 386 208 370 198 Z" fill="#3D6B59" stroke="#23382F" stroke-width="8" stroke-linejoin="round" />
+    <path d="M360 212 C332 202 302 222 302 258 C302 294 332 318 362 312 C392 318 422 294 422 258 C422 222 390 202 360 212 Z" fill="#D97757" stroke="#23382F" stroke-width="13" stroke-linejoin="round" />
+    <path d="M330 242 C325 252 326 264 334 272" fill="none" stroke="#F4B296" stroke-width="8" stroke-linecap="round" />
+  </g>
+
+  
+  <g id="basket">
+    <path d="M138 258 h236 c12 0 19 11 16 23 l-24 88 c-5 18-20 30-39 30 H185 c-19 0-34-12-39-30 l-24-88 c-3-12 4-23 16-23 z" fill="#E99E63" />
+
+    <g clip-path="url(#favicon-basket-clip)">
+      
+      <rect x="118" y="256" width="56" height="26" rx="5" fill="#D97757" />
+      <rect x="182" y="256" width="58" height="26" rx="5" fill="#E99E63" />
+      <rect x="248" y="256" width="58" height="26" rx="5" fill="#D97757" />
+      <rect x="314" y="256" width="56" height="26" rx="5" fill="#E99E63" />
+      <rect x="378" y="256" width="32" height="26" rx="5" fill="#D97757" />
+
+      <rect x="126" y="290" width="48" height="26" rx="5" fill="#E99E63" />
+      <rect x="184" y="290" width="52" height="26" rx="5" fill="#D97757" />
+      <rect x="246" y="290" width="52" height="26" rx="5" fill="#E99E63" />
+      <rect x="308" y="290" width="52" height="26" rx="5" fill="#D97757" />
+      <rect x="368" y="290" width="42" height="26" rx="5" fill="#E99E63" />
+
+      <rect x="134" y="324" width="52" height="26" rx="5" fill="#D97757" />
+      <rect x="196" y="324" width="54" height="26" rx="5" fill="#E99E63" />
+      <rect x="260" y="324" width="54" height="26" rx="5" fill="#D97757" />
+      <rect x="324" y="324" width="50" height="26" rx="5" fill="#E99E63" />
+
+      <rect x="144" y="358" width="54" height="32" rx="5" fill="#E99E63" />
+      <rect x="208" y="358" width="54" height="32" rx="5" fill="#D97757" />
+      <rect x="272" y="358" width="54" height="32" rx="5" fill="#E99E63" />
+      <rect x="336" y="358" width="40" height="32" rx="5" fill="#D97757" />
+
+      
+      <path d="M178 256 v146 M242 256 v146 M304 256 v146 M366 256 v146" stroke="#23382F" stroke-width="10" />
+      <path d="M118 286 h292 M118 320 h292 M118 354 h292" stroke="#23382F" stroke-width="10" />
+    </g>
+
+    <path d="M138 258 h236 c12 0 19 11 16 23 l-24 88 c-5 18-20 30-39 30 H185 c-19 0-34-12-39-30 l-24-88 c-3-12 4-23 16-23 z" class="outline" />
+
+    
+    <path d="M138 280 C92 282 90 336 140 344" fill="none" stroke="#23382F" stroke-width="28" stroke-linecap="round" />
+    <path d="M138 280 C92 282 90 336 140 344" fill="none" stroke="#D97757" stroke-width="13" stroke-linecap="round" />
+
+    <path d="M374 280 C420 282 422 336 372 344" fill="none" stroke="#23382F" stroke-width="28" stroke-linecap="round" />
+    <path d="M374 280 C420 282 422 336 372 344" fill="none" stroke="#E99E63" stroke-width="13" stroke-linecap="round" />
+
+    
+    <rect x="112" y="238" width="288" height="34" rx="17" fill="#E99E63" stroke="#23382F" stroke-width="13" />
+
+    
+    <path d="M138 256 L196 300" stroke="#23382F" stroke-width="26" stroke-linecap="round" />
+    <path d="M138 256 L196 300" stroke="#E99E63" stroke-width="12" stroke-linecap="round" />
+
+    <path d="M374 256 L316 300" stroke="#23382F" stroke-width="26" stroke-linecap="round" />
+    <path d="M374 256 L316 300" stroke="#D97757" stroke-width="12" stroke-linecap="round" />
+  </g>
+</svg>
